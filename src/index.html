@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Commute Over a Career - The Real Cost</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>🚗 Your Commute Over a Career</h1>
+            <p class="subtitle">Discover the true distance and cost of your daily journey</p>
+            <button id="settings-btn" class="settings-btn" aria-label="Settings">⚙️</button>
+        </header>
+
+        <!-- Settings Panel -->
+        <div id="settings-panel" class="settings-panel hidden">
+            <div class="settings-content">
+                <h3>⚙️ Settings</h3>
+                <div class="setting-item">
+                    <label for="unit-toggle">
+                        <span class="setting-label">Distance Units:</span>
+                        <select id="unit-toggle" class="unit-select">
+                            <option value="miles">Miles</option>
+                            <option value="km" selected>Kilometers</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label for="dark-mode-toggle" class="toggle-label">
+                        <span class="setting-label">Dark Mode:</span>
+                        <input type="checkbox" id="dark-mode-toggle" class="toggle-input">
+                        <span class="toggle-switch"></span>
+                    </label>
+                </div>
+                <button id="close-settings" class="close-settings-btn">Close</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <form id="commute-form">
+                <div class="form-section">
+                    <h2>🚗 Leg 1: Drive to Train Station</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="drive-distance">Distance (<span class="unit-display">kilometers</span>):</label>
+                            <input type="number" id="drive-distance" step="0.1" value="8" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mpg">Vehicle MPG:</label>
+                            <input type="number" id="mpg" step="0.1" value="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gas-price">Gas Price ($/gallon):</label>
+                            <input type="number" id="gas-price" step="0.01" value="3.50" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>🚆 Leg 2: Train Ride</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="train-distance">Distance (<span class="unit-display">kilometers</span>):</label>
+                            <input type="number" id="train-distance" step="0.1" value="40" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="train-price">Ticket Price ($ one-way):</label>
+                            <input type="number" id="train-price" step="0.01" value="8.50" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>🚶 Leg 3: Walk to Work</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="walk-distance">Distance (<span class="unit-display">kilometers</span>):</label>
+                            <input type="number" id="walk-distance" step="0.1" value="0.8" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section career-section">
+                    <h2>📅 Career Parameters</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="years">Years Working:</label>
+                            <input type="number" id="years" value="40" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="days-per-year">Commute Days/Year:</label>
+                            <input type="number" id="days-per-year" value="240" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="calculate-btn">Calculate Career Impact</button>
+            </form>
+
+            <div id="results" class="results-container hidden">
+                <div class="journey-visualization">
+                    <h2>Your Daily Journey</h2>
+                    <canvas id="journey-canvas" width="800" height="200"></canvas>
+                    <div id="journey-stats" class="journey-stats"></div>
+                </div>
+
+                <div class="career-impact">
+                    <h2>Career Impact</h2>
+                    <div id="career-stats" class="stats-grid"></div>
+                </div>
+
+                <div class="comparisons">
+                    <h2>🌍 Put It In Perspective</h2>
+                    <div id="comparison-stats" class="comparison-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="scripts/simulator.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
